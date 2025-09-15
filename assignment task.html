@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Assignment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .dashboard {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .category {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+    .category h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 10px;
+    }
+    .widget {
+      background: #eaf0f6;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .widget span {
+      flex: 1;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: #007bff;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    button.remove {
+      background: #dc3545;
+    }
+    .controls {
+      margin: 15px 0;
+      display: flex;
+      gap: 10px;
+    }
+    .search {
+      margin: 20px 0;
+      text-align: center;
+    }
+    input {
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Dashboard</h1>
+
+  <div class="search">
+    <input type="text" id="searchBox" placeholder="Search widgets...">
+  </div>
+
+  <div class="dashboard" id="dashboard"></div>
+
+  <script>
+    // Initial JSON data
+    let data = {
+      "CSPM Executive Dashboard": [
+        { name: "Widget 1", text: "Random text 1" },
+        { name: "Widget 2", text: "Random text 2" }
+      ],
+      "Security Dashboard": [
+        { name: "Widget A", text: "Random text A" }
+      ]
+    };
+
+    const dashboard = document.getElementById("dashboard");
+    const searchBox = document.getElementById("searchBox");
+
+    function renderDashboard() {
+      dashboard.innerHTML = "";
+      for (let category in data) {
+        let categoryDiv = document.createElement("div");
+        categoryDiv.className = "category";
+
+        let title = document.createElement("h2");
+        title.innerHTML = `${category} 
+          <button onclick="addWidget('${category}')">+ Add</button>`;
+        categoryDiv.appendChild(title);
+
+        data[category].forEach((widget, index) => {
+          let widgetDiv = document.createElement("div");
+          widgetDiv.className = "widget";
+          widgetDiv.innerHTML = `
+            <span><b>${widget.name}:</b> ${widget.text}</span>
+            <button class="remove" onclick="removeWidget('${category}', ${index})">x</button>
+          `;
+          categoryDiv.appendChild(widgetDiv);
+        });
+
+        dashboard.appendChild(categoryDiv);
+      }
+    }
+
+    function addWidget(category) {
+      let name = prompt("Enter widget name:");
+      let text = prompt("Enter widget text:");
+      if (name && text) {
+        data[category].push({ name, text });
+        renderDashboard();
+      }
+    }
+
+    function removeWidget(category, index) {
+      data[category].splice(index, 1);
+      renderDashboard();
+    }
+
+    searchBox.addEventListener("input", () => {
+      let query = searchBox.value.toLowerCase();
+      document.querySelectorAll(".widget").forEach(widget => {
+        widget.style.display = widget.innerText.toLowerCase().includes(query) ? "flex" : "none";
+      });
+    });
+
+    renderDashboard();
+  </script>
+</body>
+</html>
